@@ -23,38 +23,16 @@ const Hero: React.FC = () => {
               Fueling the world's <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#B8860B] to-[#D4AF37]">Greatest AI</span> with human insight.
             </h1>
             
-            <p className="text-lg md:text-xl text-slate-600 mb-12 max-w-xl leading-relaxed font-medium">
+            <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-xl leading-relaxed font-medium">
               We specialize in enterprise-grade data engineering and workforce management, delivering precision-annotated datasets for the industry's pioneers.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-[#012620] hover:bg-[#023a31] text-white px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-all shadow-xl hover:shadow-[#012620]/20 flex items-center justify-center gap-3 group">
-                Request a Demo
-                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-              <button className="bg-white hover:bg-slate-50 text-[#012620] border-2 border-[#D4AF37] px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-3 active:scale-95">
-                Our Methodology
+            <div className="flex flex-col sm:flex-row gap-4 items-start max-w-xl">
+              <button className="bg-[#F3EFDE] text-[#012620] border-2 border-[#D4AF37] px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-colors duration-300 hover:bg-[#D4AF37] hover:border-[#D4AF37] flex items-center justify-center gap-3">
+                Contact us
               </button>
             </div>
 
-            <div className="mt-20 pt-10 border-t border-slate-200 flex flex-wrap items-center gap-10">
-              <div>
-                <p className="text-3xl font-black text-[#012620]">56K+</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">Active Specialists</p>
-              </div>
-              <div className="h-10 w-px bg-slate-200" />
-              <div>
-                <p className="text-3xl font-black text-[#012620]">40+</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">Global Delivery Hubs</p>
-              </div>
-              <div className="h-10 w-px bg-slate-200" />
-              <div>
-                <p className="text-3xl font-black text-[#012620]">99.8%</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">Precision Metric</p>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-5 relative hidden lg:block">
