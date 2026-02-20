@@ -19,34 +19,40 @@ const HomeInnovationSection: React.FC = () => {
     }
   ];
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
+    if (isHovered) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, isHovered]);
 
   return (
     <section className="py-20 bg-[#F7F7F7]">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-5xl md:text-7xl font-light text-[#0A1014] tracking-tight mb-10">
+        <h2 className="text-3xl md:text-6xl font-light text-[#0A1014] tracking-tight mb-10 whitespace-nowrap">
           Constant Innovation: Unlimited Possibilities
         </h2>
 
-        <div className="mb-4 rounded-3xl overflow-hidden relative min-h-[290px] md:min-h-[360px]">
+        <div
+          className="mb-4 rounded-3xl overflow-hidden relative min-h-[290px] md:min-h-[360px] group"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           {slides.map((slide, index) => (
             <img
               key={slide.image}
               src={slide.image}
               alt={slide.subtitle}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-in-out ${
                 activeSlide === index ? 'opacity-100' : 'opacity-0'
-              }`}
+              } ${isHovered ? 'scale-105' : 'scale-100'}`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent transition-colors duration-300 group-hover:from-black/65" />
           <div className="absolute left-6 bottom-6 text-white">
             <h3 className="text-5xl md:text-6xl font-light tracking-tight leading-none mb-2">
               {slides[activeSlide].title.includes('+') ? (
@@ -62,13 +68,14 @@ const HomeInnovationSection: React.FC = () => {
           </div>
           <div className="absolute bottom-6 right-6 flex items-center gap-2">
             {slides.map((slide, index) => (
-              <button
+              <div
                 key={slide.image}
-                onClick={() => setActiveSlide(index)}
+                onMouseEnter={() => setActiveSlide(index)}
                 className={`h-2.5 rounded-full transition-all ${
                   activeSlide === index ? 'w-8 bg-[#F7B955]' : 'w-2.5 bg-white/60 hover:bg-white'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
+                role="button"
               />
             ))}
           </div>

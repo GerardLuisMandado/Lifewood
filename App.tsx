@@ -112,7 +112,7 @@ const App: React.FC = () => {
     const root = document.querySelector('main');
     if (!root) return;
 
-    const revealTargets = Array.from(root.querySelectorAll<HTMLElement>('section, [data-scroll-reveal]'));
+    const revealTargets = Array.from(root.querySelectorAll<HTMLElement>('section:not([data-no-reveal]), [data-scroll-reveal]'));
     revealTargets.forEach((el) => {
       el.classList.add('scroll-reveal');
       el.classList.remove('is-visible');
@@ -121,13 +121,15 @@ const App: React.FC = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add('is-visible');
-            observer.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.18) {
+            el.classList.add('is-visible');
+          } else {
+            el.classList.remove('is-visible');
           }
         });
       },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+      { threshold: [0, 0.1, 0.18, 0.35], rootMargin: '-6% 0px -12% 0px' }
     );
 
     revealTargets.forEach((el) => observer.observe(el));
@@ -150,7 +152,7 @@ const App: React.FC = () => {
               <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center max-w-3xl mx-auto mb-20">
                   <span className="text-sm font-bold tracking-[0.2em] text-[#D4AF37] uppercase mb-4 block">About us</span>
-                  <h2 className="text-4xl md:text-5xl font-black text-[#012620] mb-8 leading-tight uppercase tracking-tighter">
+                  <h2 className="text-4xl md:text-5xl font-black text-[#0D4A30] mb-8 leading-tight uppercase tracking-tighter">
                     Transformative Human Intelligence Infrastructure.
                   </h2>
                   <p className="text-lg text-slate-600 mb-10 leading-relaxed font-medium">
@@ -159,7 +161,7 @@ const App: React.FC = () => {
                     empower communities, and drive inclusive growth worldwide.
                   </p>
                   <a href="#/about-us" className="inline-block">
-                  <button className="bg-[#012620] hover:bg-[#D4AF37] hover:text-[#012620] text-white px-12 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all transform hover:scale-105 inline-flex items-center gap-2 group shadow-xl">
+                  <button className="bg-[#0D4A30] hover:bg-[#D4AF37] hover:text-[#0D4A30] text-white px-12 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all transform hover:scale-105 inline-flex items-center gap-2 group shadow-xl">
                     Know us more
                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -167,7 +169,7 @@ const App: React.FC = () => {
                   </button>
                 </a>
                 </div>
-                
+
                 <StatsSection />
               </div>
             </section>
@@ -233,3 +235,5 @@ const App: React.FC = () => {
 };
 
 export default App;
+
+

@@ -1,9 +1,27 @@
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const Hero: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [heroVisible, setHeroVisible] = useState(false);
+
+  useEffect(() => {
+    const target = sectionRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHeroVisible(entry.isIntersecting && entry.intersectionRatio > 0.2);
+      },
+      { threshold: [0, 0.2, 0.4], rootMargin: '-8% 0px -15% 0px' }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-[#FCFBF7]">
+    <section ref={sectionRef} data-no-reveal className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-[#FCFBF7]">
       {/* Background Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#D4AF37 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }} />
       
@@ -14,20 +32,24 @@ const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#012620]/5 border border-[#D4AF37]/30 text-[#012620] text-[10px] font-black uppercase tracking-[0.2em] mb-10">
+            <div className={`inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#012620]/5 border border-[#D4AF37]/30 text-[#012620] text-[10px] font-black uppercase tracking-[0.2em] mb-10 hero-slide-right ${heroVisible ? 'hero-slide-in' : ''}`}>
               <span className="w-2 h-2 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" />
               Data Engineering at Global Scale
             </div>
             
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#012620] leading-[0.95] mb-8 tracking-tighter">
-              Fueling the world's <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#B8860B] to-[#D4AF37]">Greatest AI</span> with human insight.
+            <h1 className={`text-5xl md:text-7xl lg:text-8xl font-black text-[#0D4A30] leading-[0.95] mb-8 tracking-tighter hero-slide-right hero-delay-1 ${heroVisible ? 'hero-slide-in' : ''}`}>
+              Fueling the world's
+              <br />
+              <span className="text-[#D4AF37]">Greatest AI</span> with
+              <br />
+              human insight.
             </h1>
             
-            <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-xl leading-relaxed font-medium">
+            <p className={`text-lg md:text-xl text-slate-600 mb-8 max-w-xl leading-relaxed font-medium hero-slide-right hero-delay-2 ${heroVisible ? 'hero-slide-in' : ''}`}>
               We specialize in enterprise-grade data engineering and workforce management, delivering precision-annotated datasets for the industry's pioneers.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 items-start max-w-xl">
+            <div className={`flex flex-col sm:flex-row gap-4 items-start max-w-xl hero-slide-right hero-delay-3 ${heroVisible ? 'hero-slide-in' : ''}`}>
               <button className="bg-[#F3EFDE] text-[#012620] border-2 border-[#D4AF37] px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-colors duration-300 hover:bg-[#D4AF37] hover:border-[#D4AF37] flex items-center justify-center gap-3">
                 Contact us
               </button>
