@@ -40,13 +40,12 @@ const ContactUsPage: React.FC = () => {
         <div className="relative group">
            <div className="absolute inset-0 bg-gradient-to-br from-[#012620] to-[#0D4A30] rounded-[3rem] rotate-2 scale-105 opacity-10 group-hover:rotate-1 transition-transform duration-700" />
            <div className="bg-[#012620] rounded-[3rem] overflow-hidden shadow-2xl relative border border-white/10 p-12">
-              {/* Background leaf texture as seen in image */}
-              <div className="absolute inset-0 opacity-20 pointer-events-none">
-                 <img 
-                   src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800" 
-                   className="w-full h-full object-cover" 
-                   alt="Leaf background"
-                 />
+              {/* Glossy green background */}
+              <div className="absolute inset-0 pointer-events-none">
+                 <div className="absolute inset-0 bg-[linear-gradient(145deg,#0f6a4b_0%,#084934_48%,#022019_100%)]" />
+                 <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_18%_6%,rgba(191,255,224,0.26)_0%,rgba(191,255,224,0.06)_34%,rgba(2,32,25,0)_65%)]" />
+                 <div className="absolute -top-16 left-8 right-8 h-44 rounded-full bg-white/25 blur-3xl opacity-35" />
+                 <div className="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-emerald-200/20 blur-3xl" />
               </div>
 
               <div className="relative z-10 space-y-8">
@@ -79,13 +78,6 @@ const ContactUsPage: React.FC = () => {
                     Send Message
                  </button>
 
-                 <div className="flex items-center justify-center gap-3 pt-4">
-                    <button className="bg-white/10 text-white px-4 py-2 rounded-full flex items-center gap-2 text-[8px] font-bold uppercase tracking-widest hover:bg-white/20 transition-all">
-                       <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27 11.72 11.72 0 003.69.59 1 1 0 011 1V20a1 1 0 01-1 1A19 19 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.69 1 1 0 01-.27 1.11l-2.2 2.2z"/></svg>
-                       Start a call
-                    </button>
-                    <span className="text-[7px] text-white/30 font-black uppercase tracking-widest">Powered by ElevenLabs</span>
-                 </div>
               </div>
            </div>
         </div>

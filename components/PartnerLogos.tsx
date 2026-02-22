@@ -18,7 +18,7 @@ const PartnerLogos: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 border-y border-slate-100 bg-white">
+    <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-4xl mx-auto mb-12">
           <h3 className="text-4xl md:text-5xl font-light text-[#0D4A30] mb-6">Our Clients And Partners</h3>

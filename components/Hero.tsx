@@ -21,7 +21,7 @@ const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} data-no-reveal className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-[#FCFBF7]">
+    <section ref={sectionRef} data-no-reveal className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-[#f5eedb]">
       {/* Background Texture */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#D4AF37 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }} />
       
@@ -50,9 +50,12 @@ const Hero: React.FC = () => {
             </p>
             
             <div className={`flex flex-col sm:flex-row gap-4 items-start max-w-xl hero-slide-right hero-delay-3 ${heroVisible ? 'hero-slide-in' : ''}`}>
-              <button className="bg-[#F3EFDE] text-[#012620] border-2 border-[#D4AF37] px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-colors duration-300 hover:bg-[#D4AF37] hover:border-[#D4AF37] flex items-center justify-center gap-3">
+              <a
+                href="#/contact"
+                className="bg-[#F3EFDE] text-[#012620] border-2 border-[#D4AF37] px-10 py-5 rounded-xl font-black uppercase tracking-widest text-xs transition-colors duration-300 hover:bg-[#D4AF37] hover:border-[#D4AF37] flex items-center justify-center gap-3"
+              >
                 Contact us
-              </button>
+              </a>
             </div>
 
           </div>

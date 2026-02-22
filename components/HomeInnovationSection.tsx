@@ -31,7 +31,7 @@ const HomeInnovationSection: React.FC = () => {
   }, [slides.length, isHovered]);
 
   return (
-    <section className="py-20 bg-[#F7F7F7]">
+    <section className="py-20 bg-white">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl md:text-6xl font-light text-[#0A1014] tracking-tight mb-10 whitespace-nowrap">
           Constant Innovation: Unlimited Possibilities
@@ -85,17 +85,23 @@ const HomeInnovationSection: React.FC = () => {
           No matter the industry, size, or type of data involved, our solutions satisfy demanding AI data-processing requirements.
         </p>
 
-        <h3 className="text-6xl md:text-8xl font-light text-[#0A1014] tracking-tight mb-6">AI DATA SERVICES</h3>
-        <p className="max-w-5xl text-slate-800 text-xl md:text-2xl leading-relaxed mb-12">
-          Lifewood offers AI and IT services that enhance decision-making, reduce costs, and improve productivity to optimize organizational performance.
-        </p>
+        <div className="max-w-5xl mx-auto">
+          <h3 className="text-6xl md:text-8xl font-light text-[#0A1014] tracking-tight mb-6">AI DATA SERVICES</h3>
+          <p className="text-slate-800 text-xl md:text-2xl leading-relaxed mb-12">
+            Lifewood offers AI and IT services that enhance decision-making, reduce costs, and improve productivity to optimize organizational performance.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[260px_180px] gap-3 max-w-5xl mx-auto">
           <div className="lg:col-span-9 lg:row-span-1 rounded-3xl overflow-hidden relative min-h-[260px] group cursor-pointer">
-            <img src="/images/audio-wave.svg?v=2" alt="Audio data services" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent transition-colors duration-300 group-hover:from-black/80" />
+            <img
+              src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=2000"
+              alt="Audio data services"
+              className="w-full h-full object-cover object-[50%_55%] grayscale-0 [transition:filter_900ms_cubic-bezier(0.22,1,0.36,1),transform_700ms_cubic-bezier(0.22,1,0.36,1)] will-change-[filter,transform] group-hover:grayscale group-hover:brightness-75"
+            />
+            <div className="absolute inset-0 bg-black/25 transition-colors duration-500 ease-out group-hover:bg-black/60" />
             <div className="absolute top-4 left-4 text-white text-2xl font-medium">Audio</div>
-            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0">
               Collection, labelling, voice categorization, music categorization, intelligent cs
             </p>
           </div>
@@ -104,11 +110,11 @@ const HomeInnovationSection: React.FC = () => {
             <img
               src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=1200"
               alt="Text data services"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale-0 [transition:filter_900ms_cubic-bezier(0.22,1,0.36,1),transform_700ms_cubic-bezier(0.22,1,0.36,1)] will-change-[filter,transform] group-hover:grayscale group-hover:brightness-75"
             />
-            <div className="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-black/60" />
+            <div className="absolute inset-0 bg-black/20 transition-colors duration-500 ease-out group-hover:bg-black/60" />
             <div className="absolute top-4 left-4 text-white text-2xl font-medium">Text</div>
-            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0">
               Text collection, labelling, transcription, utterance collection, sentiment analysis
             </p>
           </div>
@@ -117,24 +123,24 @@ const HomeInnovationSection: React.FC = () => {
             <img
               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=1200"
               alt="Image data services"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale-0 [transition:filter_900ms_cubic-bezier(0.22,1,0.36,1),transform_700ms_cubic-bezier(0.22,1,0.36,1)] will-change-[filter,transform] group-hover:grayscale group-hover:brightness-75"
             />
-            <div className="absolute inset-0 bg-black/25 transition-colors duration-300 group-hover:bg-black/60" />
+            <div className="absolute inset-0 bg-black/25 transition-colors duration-500 ease-out group-hover:bg-black/60" />
             <div className="absolute top-4 left-4 text-white text-2xl font-medium">Image</div>
-            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0">
               Collection, labelling, classification, audit, object detection and tagging
             </p>
           </div>
 
           <div className="lg:col-span-6 lg:row-span-1 rounded-3xl overflow-hidden relative min-h-[180px] group cursor-pointer">
             <img
-              src="https://images.unsplash.com/photo-1518773553398-650c184e0bb3?auto=format&fit=crop&q=80&w=1600"
+              src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1600"
               alt="Video data services"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale-0 [transition:filter_900ms_cubic-bezier(0.22,1,0.36,1),transform_700ms_cubic-bezier(0.22,1,0.36,1)] will-change-[filter,transform] group-hover:grayscale group-hover:brightness-75"
             />
-            <div className="absolute inset-0 bg-black/25 transition-colors duration-300 group-hover:bg-black/60" />
+            <div className="absolute inset-0 bg-black/25 transition-colors duration-500 ease-out group-hover:bg-black/60" />
             <div className="absolute top-4 left-4 text-white text-2xl font-medium">Video</div>
-            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+            <p className="absolute left-4 bottom-4 right-4 text-white/90 text-xs md:text-sm opacity-0 translate-y-2 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0">
               Collection, labelling, audit, live broadcast, subtitle generation
             </p>
           </div>

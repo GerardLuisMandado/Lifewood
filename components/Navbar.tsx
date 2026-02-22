@@ -40,7 +40,7 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, currentPage }) => {
       hasDropdown: true,
       subItems: [
         { name: 'About Us', href: '#/about-us' },
-        { name: 'Offices', href: '#/offices' },
+        { name: 'Global Offices', href: '#/offices' },
       ]
     },
     { 
@@ -119,7 +119,7 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, currentPage }) => {
             const active = isLinkActive(link);
             return (
             <div key={link.name} className="relative py-4" onMouseEnter={() => link.hasDropdown && setActiveDropdown(link.name)} onMouseLeave={() => setActiveDropdown(null)}>
-              <a href={link.href} className={`text-[11px] font-bold tracking-tight transition-all relative group flex items-center gap-1.5 ${active ? 'text-[#D4AF37]' : scrolled ? 'text-[#0D4A30] hover:text-[#D4AF37]' : 'text-[#012620] hover:text-[#D4AF37]'}`}>
+              <a href={link.href} className={`text-[11px] font-bold tracking-tight transition-all relative group flex items-center gap-1.5 ${active ? 'text-[#D4AF37]' : 'text-black hover:text-[#D4AF37]'}`}>
                 {link.name}
                 {link.hasDropdown && <svg className={`w-3 h-3 transition-transform duration-300 ${activeDropdown === link.name ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" /></svg>}
                 <span className={`absolute -bottom-1 left-0 h-0.5 bg-[#D4AF37] transition-all ${active ? 'w-full' : `w-0 group-hover:w-full ${activeDropdown === link.name ? 'w-full' : ''}`}`}></span>
@@ -128,17 +128,26 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, currentPage }) => {
                 <div className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-300 ${activeDropdown === link.name ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-2 invisible'}`}>
                   <div className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-6 min-w-[220px] flex flex-col gap-4">
                     {link.subItems.map((sub) => (
-                      <a key={sub.name} href={sub.href} onClick={() => setActiveDropdown(null)} className={`text-lg font-bold transition-all hover:translate-x-1 ${isSubLinkActive(sub.href) ? 'text-[#D4AF37]' : 'text-[#0D4A30] hover:text-black'}`}>{sub.name}</a>
+                      <a key={sub.name} href={sub.href} onClick={() => setActiveDropdown(null)} className={`text-lg font-bold transition-all hover:translate-x-1 ${isSubLinkActive(sub.href) ? 'text-[#D4AF37]' : 'text-black hover:text-black'}`}>{sub.name}</a>
                     ))}
                   </div>
                 </div>
               )}
             </div>
           )})}
-          <button className="ml-4 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg active:scale-95 bg-[#0D4A30] text-white hover:bg-[#F7B955] hover:text-[#0D4A30]">Client Portal</button>
+          <a
+            href="#/login"
+            className={`ml-4 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg active:scale-95 ${
+              currentPage === 'login'
+                ? 'bg-[#F7B955] text-[#0D4A30]'
+                : 'bg-[#0D4A30] text-white hover:bg-[#F7B955] hover:text-[#0D4A30]'
+            }`}
+          >
+            Login
+          </a>
         </div>
 
-        <button className="xl:hidden p-2 text-[#0D4A30] hover:bg-black/5 rounded-lg transition-colors" onClick={() => setIsOpen(!isOpen)}>
+        <button className="xl:hidden p-2 text-black hover:bg-black/5 rounded-lg transition-colors" onClick={() => setIsOpen(!isOpen)}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"/></svg>
         </button>
       </div>
@@ -148,25 +157,31 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, currentPage }) => {
           {navLinks.map((link) => (
             <div key={link.name}>
               {link.hasDropdown ? (
-                <button className={`w-full flex justify-between items-center text-base font-bold tracking-tight pb-3 border-b border-slate-50 transition-colors ${isLinkActive(link) ? 'text-[#D4AF37]' : 'text-[#0D4A30] hover:text-[#D4AF37]'}`} onClick={() => setActiveDropdown(activeDropdown === link.name ? null : link.name)}>
+                <button className={`w-full flex justify-between items-center text-base font-bold tracking-tight pb-3 border-b border-slate-50 transition-colors ${isLinkActive(link) ? 'text-[#D4AF37]' : 'text-black hover:text-[#D4AF37]'}`} onClick={() => setActiveDropdown(activeDropdown === link.name ? null : link.name)}>
                   {link.name}
                   <svg className={`w-4 h-4 transition-transform duration-300 ${activeDropdown === link.name ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </button>
               ) : (
-                <a href={link.href} onClick={() => setIsOpen(false)} className={`w-full flex justify-between items-center text-base font-bold tracking-tight pb-3 border-b border-slate-50 transition-colors ${isLinkActive(link) ? 'text-[#D4AF37]' : 'text-[#0D4A30] hover:text-[#D4AF37]'}`}>
+                <a href={link.href} onClick={() => setIsOpen(false)} className={`w-full flex justify-between items-center text-base font-bold tracking-tight pb-3 border-b border-slate-50 transition-colors ${isLinkActive(link) ? 'text-[#D4AF37]' : 'text-black hover:text-[#D4AF37]'}`}>
                   {link.name}
                 </a>
               )}
               {link.hasDropdown && activeDropdown === link.name && link.subItems && (
                 <div className="pl-4 py-4 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2">
                   {link.subItems.map((sub) => (
-                    <a key={sub.name} href={sub.href} onClick={() => setIsOpen(false)} className={`text-lg font-bold ${isSubLinkActive(sub.href) ? 'text-[#D4AF37]' : 'text-[#0D4A30]/70 hover:text-[#0D4A30]'}`}>{sub.name}</a>
+                    <a key={sub.name} href={sub.href} onClick={() => setIsOpen(false)} className={`text-lg font-bold ${isSubLinkActive(sub.href) ? 'text-[#D4AF37]' : 'text-black hover:text-black'}`}>{sub.name}</a>
                   ))}
                 </div>
               )}
             </div>
           ))}
-          <button className="w-full mt-4 bg-[#0D4A30] text-white py-4 rounded-xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-[#F7B955] hover:text-[#0D4A30] transition-all">Access Client Portal</button>
+          <a
+            href="#/login"
+            onClick={() => setIsOpen(false)}
+            className="block w-full mt-4 bg-[#0D4A30] text-white py-4 rounded-xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-[#F7B955] hover:text-[#0D4A30] transition-all text-center"
+          >
+            Login
+          </a>
         </div>
       </div>
     </nav>

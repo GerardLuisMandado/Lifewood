@@ -160,11 +160,10 @@ const StatsSection: React.FC = () => {
 
   return (
     <section className="mt-20">
-      <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8 max-w-4xl">
-        Connecting local knowledge with our global AI delivery backbone creates meaningful opportunities,
-        strengthens communities, and supports long-term inclusive growth.
-      </p>
       <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <p className="lg:col-span-2 text-slate-600 text-base md:text-lg leading-relaxed mb-0 max-w-none lg:whitespace-nowrap">
+          Local expertise and our global AI backbone create opportunities, strengthen communities, and drive inclusive growth.
+        </p>
         <div className="space-y-3">
           {items.map((item) => {
             const isActive = activeId === item.id;
@@ -185,7 +184,12 @@ const StatsSection: React.FC = () => {
               >
                 <span className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-black/5 pointer-events-none" />
                 <span className="absolute top-0 left-0 right-0 h-[1px] bg-white/60 pointer-events-none" />
-                <span className="text-lg md:text-2xl font-black uppercase tracking-tight pr-8 md:pr-12">{item.title}</span>
+                <span
+                  className="text-lg md:text-2xl font-black uppercase tracking-tight pr-8 md:pr-12"
+                  style={item.id <= 2 ? { color: '#000000' } : { color: '#FFFFFF' }}
+                >
+                  {item.title}
+                </span>
                 <span
                   className="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0"
                   style={{ background: theme.iconBg, color: theme.iconColor }}

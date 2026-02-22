@@ -19,8 +19,9 @@ import Footer from './components/Footer';
 import PartnerLogos from './components/PartnerLogos';
 import AiAssistant from './components/AiAssistant';
 import HomeInnovationSection from './components/HomeInnovationSection';
+import LoginPage from './components/LoginPage';
 
-type Page = 'home' | 'services' | 'projects' | 'about' | 'offices' | 'type-a' | 'type-b' | 'type-c' | 'aigc' | 'philanthropy' | 'careers' | 'contact' | 'internal-news';
+type Page = 'home' | 'services' | 'projects' | 'about' | 'offices' | 'type-a' | 'type-b' | 'type-c' | 'aigc' | 'philanthropy' | 'careers' | 'contact' | 'internal-news' | 'login';
 
 const App: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -38,7 +39,9 @@ const App: React.FC = () => {
     };
 
     const handleHashChange = () => {
-      const hash = window.location.hash;
+      const rawHash = window.location.hash;
+      const hash = rawHash.replace(/\/+$/, '');
+      const path = window.location.pathname.replace(/\/+$/, '');
       if (hash === '#/ai-services') {
         setCurrentPage('services');
         scrollToTop();
@@ -75,6 +78,9 @@ const App: React.FC = () => {
       } else if (hash === '#/internal-news') {
         setCurrentPage('internal-news');
         scrollToTop();
+      } else if (hash === '#/login' || hash === '#login' || path === '/login') {
+        setCurrentPage('login');
+        scrollToTop();
       } else {
         setCurrentPage('home');
         if (hash === '#home' || hash === '' || hash === '#/') scrollToTop();
@@ -83,6 +89,7 @@ const App: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleHashChange);
     
     // Initial check
     handleHashChange();
@@ -90,6 +97,7 @@ const App: React.FC = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handleHashChange);
     };
   }, []);
 
@@ -136,6 +144,8 @@ const App: React.FC = () => {
 
     return () => observer.disconnect();
   }, [displayPage]);
+
+  const isLoginPage = displayPage === 'login';
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-[#D4AF37]/30">
@@ -193,12 +203,11 @@ const App: React.FC = () => {
                       annotation, collection, and verification for the world's leading tech companies.
                     </p>
                     <div className="flex flex-wrap gap-4">
-                      <button className="bg-[#D4AF37] hover:bg-white text-[#012620] px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all transform hover:scale-105 shadow-2xl">
-                        Connect With Specialists
-                      </button>
-                      <button className="border-2 border-[#D4AF37] hover:bg-[#D4AF37]/10 px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all">
-                        Global Network
-                      </button>
+                      <a href="#/contact" className="inline-block">
+                        <button className="bg-[#D4AF37] hover:bg-white text-[#012620] px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs transition-all transform hover:scale-105 shadow-2xl">
+                          Contact Us
+                        </button>
+                      </a>
                     </div>
                   </div>
                   <div className="hidden md:block">
@@ -225,11 +234,12 @@ const App: React.FC = () => {
         {displayPage === 'careers' && <div className="pt-20"><Careers /></div>}
         {displayPage === 'contact' && <div className="pt-20"><ContactUsPage /></div>}
         {displayPage === 'internal-news' && <div className="pt-20"><InternalNews /></div>}
+        {displayPage === 'login' && <LoginPage />}
         </div>
       </main>
 
-      <Footer />
-      <AiAssistant />
+      {!isLoginPage && <Footer />}
+      {!isLoginPage && <AiAssistant />}
     </div>
   );
 };
